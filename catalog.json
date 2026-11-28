@@ -1,25 +1,31 @@
 {
   "schema": 1,
-  "generated": "2026-09-15T05:27:31Z",
+  "generated": "2026-11-28T06:54:14Z",
   "apps": [
     {
       "package": "io.stride.spikes",
       "role": "stride",
       "name": "Stride",
-      "versionCode": 18,
-      "versionName": "1.2.4",
+      "versionCode": 19,
+      "versionName": "1.2.5",
       "minSdk": 26,
       "abis": [
         "arm64-v8a",
         "armeabi-v7a",
         "x86_64"
       ],
-      "url": "https://github.com/Clancey/stride-catalog/releases/download/stride-18/io.stride.spikes-18.apk",
-      "sizeBytes": 52897443,
-      "sha256": "b35592973f0b5bd9a4391397bd828ae26283408bb4fb181a5f9f307d7356611d",
+      "url": "https://github.com/Clancey/stride-catalog/releases/download/stride-19/io.stride.spikes-19.apk",
+      "sizeBytes": 51840775,
+      "sha256": "61e89b8f0bf665a55403fb5e4075268a95590cdd89c1ae0b8813c4ece22478d7",
       "signerSha256": "92534d3c0cf814e027b8338ea4cfda0f54adc5d5eff34d33463526f572887e59",
-      "releaseNotesUrl": "https://github.com/Clancey/stride-catalog/releases/tag/stride-18",
+      "releaseNotesUrl": "https://github.com/Clancey/stride-catalog/releases/tag/stride-19",
       "releaseNotes": [
+        {
+          "versionCode": 19,
+          "versionName": "1.2.5",
+          "date": "2026-11-27",
+          "notes": "A treadmill that stopped starting after its safety key had been out now starts again. That is what this release is for.\n\nThe console was ignoring Start, and saying yes while it did. If it was switched on with the key out, iFit's software skipped one step of getting ready, and nothing ever went back to it. From then on, Start was accepted and nothing happened, and the only fix was switching the treadmill off and on again with the key in. Stride now does that missing step itself, before every start and as soon as the console is idle again after the key has been out. A treadmill in that state starts on the next tap.\n\nStride tells you when the key is out. It used to say \"The console would not end its previous workout\", which was true and no help to anyone. It now says to clip the safety key back in, with a button to try again. Nothing is sent to the treadmill while the key is out, because the console refuses all of it.\n\nPulling the key mid-workout pauses Stride, and says why. The console's own screen doesn't. Clip the key back in and tap Resume. Stride will not restart the belt by itself when the key goes back in: resuming is always your tap.\n\nA start or resume that never happened is no longer shown as running. After the console accepts one, Stride now checks the belt actually began to move. If it stayed still, Stride says so instead of counting a workout over a still belt. If that start lands late, Stride stops it.\n\nThe safety key is still the only emergency stop. Nothing here changes what protects you, and Stride's stop remains best-effort.\n\nInstalls as an update over 1.2.4.\n\nTested on a NordicTrack Commercial 1750, including the belt. The console was switched on with the key out, which reproduced a Start that was accepted and never ran. Doing the missing step by hand brought the belt up on the next start. A key pulled mid-workout paused the console, and Resume ran the belt again once the key was back. The 1.2.5 build was then installed on that console, and it did the missing step on its own at launch. The belt was not re-run under the 1.2.5 build itself; those paths are covered by tests built from what the console was seen to do."
+        },
         {
           "versionCode": 18,
           "versionName": "1.2.4",
@@ -61,12 +67,6 @@
           "versionName": "1.0.11",
           "date": "2026-08-15",
           "notes": "\u2022 Call Connect, and don't claim a workout the treadmill hasn't started"
-        },
-        {
-          "versionCode": 9,
-          "versionName": "1.0.8",
-          "date": "2026-08-14",
-          "notes": "\u2022 Make Start start a workout, never resume the console's old one"
         }
       ]
     },
